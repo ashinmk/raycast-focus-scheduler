@@ -1,0 +1,64 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "focus-scheduler",
+  "title": "Focus Scheduler",
+  "description": "Schedule Raycast Focus windows automatically with daily unblock limits and timed breaks.",
+  "icon": "extension-icon.png",
+  "author": "ashinmk",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "focus-menu-bar",
+      "title": "Focus Schedule Status",
+      "description": "Shows Focus schedule status in the menu bar and automatically starts, pauses, resumes, and completes Raycast Focus sessions.",
+      "mode": "menu-bar",
+      "interval": "1m"
+    },
+    {
+      "name": "manage-schedule",
+      "title": "Manage Focus Schedule",
+      "description": "Configure Focus schedule rules, Raycast Focus categories, unblock limits, and break settings.",
+      "mode": "view"
+    },
+    {
+      "name": "take-break",
+      "title": "Take Focus Break",
+      "description": "Temporarily unblock Raycast Focus using one of your daily timed breaks, or end an active break early.",
+      "mode": "view"
+    },
+    {
+      "name": "start-pomodoro",
+      "title": "Start Pomodoro Sprint",
+      "description": "Start, pause, extend, or finish a focused Pomodoro sprint or screen-away rest timer on top of your Focus schedule.",
+      "mode": "view"
+    },
+    {
+      "name": "pomodoro-log",
+      "title": "Pomodoro Log",
+      "description": "View completed Pomodoro sprints with Today, This Week, and All Time stats, tag filters, and Markdown/CSV export.",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.93.0",
+    "@raycast/utils": "^1.19.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "eslint": "^9.18.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
