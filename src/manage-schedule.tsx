@@ -101,12 +101,25 @@ export default function ManageScheduleCommand() {
   }
 
   async function handleToggleSkipToday() {
-    if (!(await guardEditLock())) return;
     const todayKey = getLocalDateKey(new Date());
     const nextSkip = settings.skipDate === todayKey ? null : todayKey;
+
+    if (nextSkip && activeWindow) {
+      const confirmed = await confirmAlert({
+        title: "Call off Focus schedule for today?",
+        message:
+          "This will stop the active Raycast Focus session now. Your schedule will automatically resume tomorrow.",
+        primaryAction: {
+          title: "Call Off Today",
+          style: Alert.ActionStyle.Destructive,
+        },
+      });
+      if (!confirmed) return;
+    }
+
     await updateSettings(
       { ...settings, skipDate: nextSkip },
-      nextSkip ? "Skipping schedule for today" : "Resumed schedule for today",
+      nextSkip ? "Schedule called off for today" : "Resumed schedule for today",
     );
   }
 
@@ -268,8 +281,14 @@ export default function ManageScheduleCommand() {
                 }}
               />
               <Action
-                title={skipped ? "Cancel Skip Today" : "Skip Today"}
-                icon={locked ? Icon.Lock : Icon.Calendar}
+                title={
+                  skipped
+                    ? "Resume Schedule Today"
+                    : activeWindow
+                      ? "Call Off Schedule Today"
+                      : "Skip Today"
+                }
+                icon={Icon.Calendar}
                 onAction={handleToggleSkipToday}
               />
               <Action

@@ -121,10 +121,6 @@ export default function FocusMenuBarCommand() {
 
   async function handleToggleSkipToday() {
     if (!settings) return;
-    if (isEditingLocked(settings, new Date())) {
-      await showHUD("Locked during active focus hours");
-      return;
-    }
     const todayKey = getLocalDateKey(new Date());
     const nextSkipped = settings.skipDate === todayKey ? null : todayKey;
     await saveSettings({ ...settings, skipDate: nextSkipped });
@@ -132,7 +128,7 @@ export default function FocusMenuBarCommand() {
     await revalidate();
     await showHUD(
       nextSkipped
-        ? "Skipping focus schedule for today"
+        ? "Schedule called off for today"
         : "Resumed schedule for today",
     );
   }
@@ -362,15 +358,15 @@ export default function FocusMenuBarCommand() {
       {settings && (
         <MenuBarExtra.Section title="Schedule">
           <MenuBarExtra.Item
-            icon={locked ? Icon.Lock : Icon.Calendar}
+            icon={Icon.Calendar}
             title={
-              locked
-                ? "Skip Today (Locked during focus)"
-                : skipped
-                  ? "Cancel Skip Today"
+              skipped
+                ? "Resume Schedule Today"
+                : activeWindow
+                  ? "Call Off Schedule Today"
                   : "Skip Today"
             }
-            onAction={locked ? undefined : handleToggleSkipToday}
+            onAction={handleToggleSkipToday}
           />
           <MenuBarExtra.Item
             icon={
